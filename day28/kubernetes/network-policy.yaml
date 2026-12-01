@@ -1,0 +1,13 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pathnex-vpc-policy
+spec:
+  podSelector:
+    matchLabels:
+      app: pathnex-app
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: pathnex-db

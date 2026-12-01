@@ -1,0 +1,6 @@
+- name: Complete Deployment Setup
+  hosts: all
+  become: yes
+  tasks:
+    - name: Deploy Nginx, MySQL, and Redis with Docker
+      command: docker-compose -f /path/to/docker-compose.yml up -d
