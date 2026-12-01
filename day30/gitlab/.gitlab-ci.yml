@@ -1,0 +1,28 @@
+stages:
+  - test
+  - build
+  - deploy
+
+python-syntax:
+  stage: test
+  script:
+    - python3 -m py_compile day30/docker/app.py
+    - python3 -m py_compile day30/docker/test_app.py
+
+unit-tests:
+  stage: test
+  script:
+    - python3 -m pip install -r day30/docker/requirements.txt
+    - python3 -m unittest discover -s day30/docker -p "test_*.py"
+
+docker-build:
+  stage: build
+  script:
+    - docker build -t pathnex-flask:1.0.0 day30/docker
+  when: manual
+
+deployment:
+  stage: deploy
+  script:
+    - echo "Deployment requires configured credentials and approval"
+  when: manual

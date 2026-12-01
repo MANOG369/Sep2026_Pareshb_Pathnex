@@ -4,3 +4,7 @@ day16/kubernetes/kubectl
 **/.terraform/
 *.tfstate
 *.tfstate.*
+
+# Python cache files
+__pycache__/
+*.py[cod]
