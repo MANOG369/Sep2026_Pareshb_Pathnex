@@ -1,0 +1,21 @@
+---
+- name: Prepare server for Pathnex application
+  hosts: app_servers
+  become: true
+
+  tasks:
+    - name: Install Python and Git
+      ansible.builtin.dnf:
+        name:
+          - python3
+          - git
+        state: present
+
+    - name: Verify Python installation
+      ansible.builtin.command: python3 --version
+      register: python_version
+      changed_when: false
+
+    - name: Display Python version
+      ansible.builtin.debug:
+        msg: "{{ python_version.stdout }}"

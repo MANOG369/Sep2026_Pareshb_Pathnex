@@ -1,0 +1,31 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Checking out Pathnex source code'
+                checkout scm
+            }
+        }
+
+        stage('Python Syntax Check') {
+            steps {
+                sh 'python3 -m py_compile day30/docker/app.py'
+            }
+        }
+
+        stage('Unit Tests') {
+            steps {
+                echo 'Running Pathnex application tests'
+                sh 'python3 -m unittest discover -s day30/docker -p "test_*.py"'
+            }
+        }
+
+        stage('Build and Deploy') {
+            steps {
+                echo 'Docker build and deployment require configured credentials and approval'
+            }
+        }
+    }
+}

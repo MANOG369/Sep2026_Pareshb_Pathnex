@@ -1,0 +1,6 @@
+apiVersion: v2
+name: pathnex-app
+description: Helm chart for the Pathnex Flask application
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
