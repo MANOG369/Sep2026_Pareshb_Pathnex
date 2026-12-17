@@ -1,0 +1,12 @@
+---
+ - name: Install packages for pathnex
+   hosts: all
+   become: yes
+
+   tasks:
+     - name: Install tools
+       yum:
+         name:
+           - git
+           - wget
+         state: present
