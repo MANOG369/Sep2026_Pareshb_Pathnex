@@ -1,0 +1,16 @@
+stages:
+  - deploy
+
+
+variables:
+  INSTITUTE_NAME: "Pathnex"
+  ENVIRONMENT: "dev"
+
+
+deploy:
+  stage: deploy
+  image: alpine:latest
+
+
+  script:
+    - echo "Deployment to $ENVIRONMENT by $INSTITUDE_NAME"
