@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+
+    environment {
+        INSTITUTE_NAME = "Pathnex"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/Pathnex/sample-java-app.git
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'mvn clean packedge'
+            }
+        }
+    }
+
+    post {
+        success {
+            mail to: 'team@pathnex.com'
+                 subject: 'Build Successful',
+                 body: 'Pathnex build completed successfully.'
+         }
+
+         failure {
+            mail to: 'team@pathnex.com'
+                 subject: 'Build Failed'
+                 body: 'Pathnex build failed.'
+        }
+    }
+}
